@@ -14,10 +14,19 @@ my-html-app/
 │       ├── logo.jpg
 │       └── me.jpg
 └── src/
-    └── page/
-        ├── favicon.html
-        └── image.html
+    ├── page/
+    │   ├── Register.html
+    │   ├── favicon.html
+    │   └── image.html
+    └── style/
+        └── auth.css
 ```
+
+## ទំព័រ Login និង Register
+
+ទំព័រ `index.html` (Login) និង `src/page/Register.html` ប្រើរចនាប័ទ្មរួមគ្នាពី
+`src/style/auth.css` ជាមួយពុម្ពអក្សរ **Kantumruy Pro** (ផ្ទុកពី Google Fonts)។
+បើកតាម live server ដើម្បីឱ្យពុម្ពអក្សរ និងផ្ទៃខាងក្រោយបង្ហាញបានពេញលេញ។
 
 ## វិធីប្រើ
 

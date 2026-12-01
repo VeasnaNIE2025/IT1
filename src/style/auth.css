@@ -1,0 +1,346 @@
+/* ============================================================
+   Auth pages (Login / Register) - modern Kantumruy Pro theme
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Kantumruy+Pro:ital,wght@0,100..700;1,100..700&display=swap");
+
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --accent: #7c3aed;
+  --text: #0f172a;
+  --muted: #64748b;
+  --line: #e2e8f0;
+  --surface: rgba(255, 255, 255, 0.82);
+  --radius: 16px;
+  --ring: 0 0 0 4px rgba(79, 70, 229, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 32px 20px;
+  overflow-x: hidden;
+  color: var(--text);
+  font-family: "Kantumruy Pro", "Noto Sans Khmer", "Khmer OS Battambang",
+    system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  background-color: #eef2ff;
+  background-image:
+    radial-gradient(900px 620px at 8% -10%, #c7d2fe 0%, transparent 62%),
+    radial-gradient(760px 560px at 106% 14%, #bae6fd 0%, transparent 58%),
+    radial-gradient(900px 760px at 50% 118%, #ddd6fe 0%, transparent 62%),
+    linear-gradient(160deg, #f8fafc 0%, #eef2ff 48%, #e0f2fe 100%);
+}
+
+/* Soft floating light blobs */
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(70px);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+body::before {
+  width: 380px;
+  height: 380px;
+  top: -140px;
+  left: -120px;
+  background: linear-gradient(135deg, #818cf8, #c084fc);
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+body::after {
+  width: 420px;
+  height: 420px;
+  right: -160px;
+  bottom: -180px;
+  background: linear-gradient(135deg, #38bdf8, #a78bfa);
+  animation: drift 22s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes drift {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to   { transform: translate3d(36px, 26px, 0) scale(1.12); }
+}
+
+/* ---------------- Card ---------------- */
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 430px);
+  padding: 40px 38px 34px;
+  border-radius: 28px;
+  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  box-shadow:
+    0 1px 2px rgba(15, 23, 42, 0.04),
+    0 28px 70px -24px rgba(30, 58, 138, 0.35);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(18px) scale(0.985); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 26px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1e293b;
+}
+
+.brand-mark {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  box-shadow: 0 10px 22px -8px rgba(79, 70, 229, 0.75);
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(24px, 4.4vw, 28px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.intro {
+  margin: 0 0 26px;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.75;
+}
+
+/* ---------------- Fields ---------------- */
+
+.field {
+  margin-top: 16px;
+}
+
+.field:first-of-type {
+  margin-top: 0;
+}
+
+.label {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #334155;
+}
+
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  border-radius: var(--radius);
+  background: rgba(248, 250, 252, 0.9);
+  border: 1px solid var(--line);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.control:hover {
+  border-color: #cbd5e1;
+}
+
+.control:focus-within {
+  background: #fff;
+  border-color: var(--primary);
+  box-shadow: var(--ring);
+}
+
+.control .icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  color: #94a3b8;
+  transition: color 0.2s ease;
+}
+
+.control:focus-within .icon {
+  color: var(--primary);
+}
+
+.control .icon svg {
+  width: 19px;
+  height: 19px;
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+input {
+  flex: 1 1 auto;
+  width: 100%;
+  min-width: 0;
+  height: 50px;
+  padding: 0 14px 0 0;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 14.5px;
+  outline: none;
+}
+
+input::placeholder {
+  color: #a3afc0;
+  font-weight: 400;
+}
+
+/* Keep autofill from breaking the glass look */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: var(--text);
+  -webkit-box-shadow: 0 0 0 1000px #ffffff inset;
+  caret-color: var(--text);
+  transition: background-color 9999s ease-out;
+}
+
+/* ---------------- Actions ---------------- */
+
+button[type="submit"] {
+  width: 100%;
+  height: 52px;
+  margin-top: 26px;
+  border: 0;
+  border-radius: var(--radius);
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+  box-shadow: 0 14px 28px -12px rgba(79, 70, 229, 0.8);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+button[type="submit"]:hover {
+  filter: brightness(1.05);
+  transform: translateY(-1px);
+  box-shadow: 0 20px 34px -14px rgba(79, 70, 229, 0.85);
+}
+
+button[type="submit"]:active {
+  transform: translateY(0);
+  box-shadow: 0 10px 20px -12px rgba(79, 70, 229, 0.8);
+}
+
+button[type="submit"]:focus-visible {
+  outline: none;
+  box-shadow: var(--ring), 0 14px 28px -12px rgba(79, 70, 229, 0.8);
+}
+
+/* ---------------- Messages & links ---------------- */
+
+.message {
+  min-height: 22px;
+  margin: 14px 0 0;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: center;
+  color: #dc2626;
+  transition: color 0.2s ease;
+}
+
+.message:empty {
+  min-height: 0;
+  margin: 0;
+}
+
+.message.success {
+  color: #15803d;
+}
+
+.switch {
+  margin: 24px 0 0;
+  padding-top: 20px;
+  border-top: 1px solid rgba(226, 232, 240, 0.9);
+  text-align: center;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+a {
+  color: var(--primary);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: 6px;
+  transition: color 0.18s ease;
+}
+
+a:hover {
+  color: var(--primary-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 480px) {
+  body {
+    padding: 20px 14px;
+    align-items: center;
+  }
+
+  .card {
+    padding: 30px 22px 26px;
+    border-radius: 24px;
+  }
+
+  .brand {
+    margin-bottom: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
