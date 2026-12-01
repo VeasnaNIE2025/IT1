@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ចុះឈ្មោះ | My App</title>
+  <link rel="icon" type="image/x-icon" href="../../public/favicon.ico">
+  <style>
+    :root { --primary: #4f46e5; --dark: #172554; --muted: #64748b; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; display: grid; place-items: center;
+      padding: 24px; font-family: "Noto Sans Khmer", Arial, sans-serif;
+      color: #172033; background: linear-gradient(135deg, #eef2ff, #dbeafe);
+    }
+    .card { width: min(100%, 440px); padding: 38px; background: #fff; border-radius: 20px;
+      box-shadow: 0 18px 50px #1e3a8a1f; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; }
+    .brand-mark { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px;
+      color: #fff; font-weight: bold; background: var(--primary); }
+    h1 { margin: 0 0 8px; color: var(--dark); font-size: 27px; }
+    .intro { margin: 0 0 25px; color: var(--muted); font-size: 14px; }
+    label { display: block; margin: 16px 0 7px; font-size: 14px; font-weight: 600; }
+    input { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 9px;
+      font: inherit; outline: none; transition: .2s; }
+    input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px #4f46e51f; }
+    button { width: 100%; margin-top: 24px; padding: 13px; border: 0; border-radius: 9px;
+      color: #fff; background: var(--primary); font: inherit; font-weight: 700; cursor: pointer; }
+    button:hover { background: #4338ca; }
+    .message { min-height: 22px; margin: 14px 0 0; text-align: center; font-size: 14px; }
+    .error { color: #dc2626; } .success { color: #15803d; }
+    .switch { margin: 22px 0 0; text-align: center; color: var(--muted); font-size: 14px; }
+    a { color: var(--primary); font-weight: 700; text-decoration: none; }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="brand"><div class="brand-mark">M</div><strong>My App</strong></div>
+    <h1>បង្កើតគណនីថ្មី</h1>
+    <p class="intro">បំពេញព័ត៌មានខាងក្រោម ដើម្បីចាប់ផ្តើមប្រើប្រាស់គណនីរបស់អ្នក។</p>
+    <form id="registerForm">
+      <label for="name">ឈ្មោះពេញ</label>
+      <input id="name" name="name" type="text" placeholder="បញ្ចូលឈ្មោះពេញ" required autocomplete="name">
+      <label for="email">អ៊ីមែល</label>
+      <input id="email" name="email" type="email" placeholder="example@email.com" required autocomplete="email">
+      <label for="password">ពាក្យសម្ងាត់</label>
+      <input id="password" name="password" type="password" placeholder="យ៉ាងតិច ៦ តួអក្សរ" minlength="6" required autocomplete="new-password">
+      <label for="confirmPassword">បញ្ជាក់ពាក្យសម្ងាត់</label>
+      <input id="confirmPassword" name="confirmPassword" type="password" placeholder="បញ្ចូលពាក្យសម្ងាត់ម្តងទៀត" required autocomplete="new-password">
+      <button type="submit">ចុះឈ្មោះ</button>
+      <p id="message" class="message" role="alert"></p>
+    </form>
+    <p class="switch">មានគណនីរួចហើយ? <a href="../../index.html">ចូលគណនី</a></p>
+  </main>
+  <script>
+    document.getElementById("registerForm").addEventListener("submit", function (event) {
+      event.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim().toLowerCase();
+      const password = document.getElementById("password").value;
+      const confirmPassword = document.getElementById("confirmPassword").value;
+      const message = document.getElementById("message");
+      message.className = "message";
+      if (password !== confirmPassword) {
+        message.textContent = "ពាក្យសម្ងាត់មិនដូចគ្នាទេ។";
+        message.classList.add("error");
+        return;
+      }
+      localStorage.setItem("myAppUser", JSON.stringify({ name, email, password }));
+      message.textContent = "ចុះឈ្មោះបានជោគជ័យ! កំពុងបញ្ជូនទៅ Login...";
+      message.classList.add("success");
+      setTimeout(function () { window.location.href = "../../index.html"; }, 900);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+
+# Allow all search engine crawlers
+User-agent: *
+Allow: /
+
+# Block private and admin pages
+Disallow: /admin/
+Disallow: /private/
+
+# Sitemap location
+Sitemap: https://example.com/sitemap.xml
